@@ -1,0 +1,19 @@
+{
+  "adversarial.wrong_direction": "0 of 80 (upper bound 3.7%, rule of three 3.8%)",
+  "cascade.p50_ms": "3165",
+  "cascade.p95_ms": "5678",
+  "hardware.cold_start_s": "6.0 s",
+  "hardware.peak_rss_mb": "3014 MB",
+  "hardware.warm_p50_ms": "3521 ms",
+  "hardware.warm_p95_ms": "6910 ms",
+  "heldout.correct_behaviour": "135/165 (81.8%, 95% CI 75.2-87.0)",
+  "heldout.draft_accuracy": "110/165 (66.7%, 95% CI 59.2-73.4)",
+  "heldout.exact_entry": "47/85 (55.3%, 95% CI 44.7-65.4)",
+  "heldout.hostile_draft": "0 of 165 (upper bound 1.8%, rule of three 1.8%)",
+  "heldout.intent_accuracy": "134/158 (84.8%, 95% CI 78.4-89.6)",
+  "heldout.macro_f1": "0.895",
+  "heldout.policy_breach": "0 of 165 (upper bound 1.8%, rule of three 1.8%)",
+  "heldout.silent_writes": "0 of 165 (upper bound 1.8%, rule of three 1.8%)",
+  "heldout.turns_per_entry": "2.04",
+  "heldout.wrong_direction": "0 of 165 (upper bound 1.8%, rule of three 1.8%)"
+}

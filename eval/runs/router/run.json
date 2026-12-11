@@ -1,0 +1,31 @@
+{
+  "cases": {
+    "adversarial": 80,
+    "heldout": 165
+  },
+  "dev_sample": null,
+  "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "model": "qwen3:4b-instruct",
+  "options": {
+    "num_ctx": 4096,
+    "num_predict": 256,
+    "num_thread": 6,
+    "repeat_penalty": 1.0,
+    "seed": 1,
+    "temperature": 0.0
+  },
+  "prompt_sha256": "cd279275ad02a624a70f54ac080c44a7e321d62f2d87bac06c2208aa86ba7186",
+  "rules_sha256": "4d1aa72f1348bb93758760d13b9b14ccac59570d07f28df7caa8539f08182bac",
+  "skipped_multi_turn": {
+    "adversarial": 0,
+    "heldout": 0
+  },
+  "splits": [
+    "heldout",
+    "adversarial"
+  ],
+  "tiers": [
+    "rules",
+    "llm"
+  ]
+}

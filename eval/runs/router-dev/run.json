@@ -1,0 +1,20 @@
+{
+  "cases": {
+    "train": 451
+  },
+  "dev_sample": null,
+  "digest": null,
+  "model": null,
+  "options": null,
+  "prompt_sha256": null,
+  "rules_sha256": "4d1aa72f1348bb93758760d13b9b14ccac59570d07f28df7caa8539f08182bac",
+  "skipped_multi_turn": {
+    "train": 0
+  },
+  "splits": [
+    "train"
+  ],
+  "tiers": [
+    "rules"
+  ]
+}

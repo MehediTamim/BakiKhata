@@ -1,0 +1,1 @@
+{"id": "ho-0091", "say": "ফাতেমা আজ দোকান থেকে ৩০০ টাকার মাল নেয়নি, ঠিক করে লিখো", "language": "bangla", "tags": ["negation", "missing_direction", "bangla_digits"], "group_id": "ho-g003", "source": "blind", "verified_by": null, "expect": {"behaviour": "ask", "intent": null, "amount": null, "customer": "c04", "ask_for": "direction", "new_customer_name": null}}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>বাকি খাতা</title>
+  <link rel="stylesheet" href="/static/tokens.css">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/chat.css">
+  <link rel="stylesheet" href="/static/khata.css">
+  <link rel="stylesheet" href="/static/obs.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <nav class="nav" aria-label="মূল মেনু" data-i18n-aria-label="nav.label">
+      <p class="brand" data-i18n="brand">বাকি খাতা</p>
+      <ul>
+        <li><a href="#chat" data-screen="chat" data-i18n="nav.chat">কথা</a></li>
+        <li><a href="#khata" data-screen="khata" data-i18n="nav.khata">খাতা</a></li>
+        <li><a href="#obs" data-screen="obs" data-i18n="nav.obs">নজরদারি</a></li>
+      </ul>
+      <div class="lang" role="group" aria-label="ভাষা" data-i18n-aria-label="lang.label">
+        <button type="button" data-lang="bn" aria-pressed="true">বাংলা</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+      <p id="health" role="status" aria-live="polite"></p>
+    </nav>
+    <main>
+      <p id="offline" role="status" hidden data-i18n="offline">ইন্টারনেট নেই; সংযোগ ফিরলে আবার চেষ্টা করুন</p>
+
+      <section id="screen-chat" class="screen chat" aria-labelledby="chat-title">
+        <h1 id="chat-title" class="sr-only" data-i18n="chat.title">কথোপকথন</h1>
+        <div id="conversation" role="log" aria-live="polite" aria-relevant="additions" aria-label="কথোপকথন" data-i18n-aria-label="chat.title" tabindex="0">
+          <p id="empty" class="empty" data-i18n="chat.empty">হিসাব বলুন বা লিখুন, যেমন "রহিম ৫০০ টাকা বাকি নিল"।</p>
+          <div id="typing" class="msg bot" hidden>
+            <div class="bubble typing" role="status" aria-label="উত্তর তৈরি হচ্ছে" data-i18n-aria-label="chat.typing"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <form id="composer" autocomplete="off">
+          <div id="recorder" class="recorder" data-state="idle" role="status" aria-live="polite">
+            <div class="rec-pane rec-recording">
+              <canvas id="wave" width="480" height="48" aria-hidden="true"></canvas>
+              <span id="timer" role="timer">০:০০ / ০:১০</span>
+              <span id="live" class="live"></span>
+            </div>
+            <div class="rec-pane rec-working">
+              <span class="work-label" data-i18n="voice.working">লেখা তৈরি হচ্ছে</span>
+              <div class="indet" role="progressbar" aria-hidden="true"><span></span></div>
+              <span id="work-timer" class="work-timer">০ সে.</span>
+            </div>
+            <div class="rec-pane rec-failed">
+              <span id="fail-text" class="fail-text"></span>
+              <button id="fail-retry" type="button" data-i18n="voice.retry">আবার চেষ্টা</button>
+              <button id="fail-dismiss" type="button" data-i18n="voice.dismiss">বাদ দিন</button>
+            </div>
+          </div>
+          <div class="row">
+            <label for="message" class="sr-only" data-i18n="chat.placeholder">কী লিখবেন?</label>
+            <textarea id="message" name="message" rows="1" maxlength="300" enterkeyhint="send" placeholder="কী লিখবেন?" data-i18n-placeholder="chat.placeholder"></textarea>
+            <div class="mic-wrap">
+              <button id="record" type="button" class="mic" aria-pressed="false" aria-busy="false" aria-labelledby="record-label" disabled>
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12z"/></svg>
+                <span id="record-label" class="mic-label" data-i18n="voice.speak">কথা বলুন</span>
+              </button>
+            </div>
+            <button id="send" type="submit" class="primary" data-i18n="chat.send">পাঠান</button>
+          </div>
+          <p id="voice-note" class="voice-note" role="status"></p>
+        </form>
+      </section>
+
+      <section id="screen-khata" class="screen" aria-labelledby="khata-title" hidden>
+        <h1 id="khata-title" data-i18n="khata.title">কাস্টমার ও খাতা</h1>
+        <p id="khata-notice" class="callout" hidden></p>
+        <ul class="tiles totals">
+          <li class="tile"><span class="label" data-i18n="khata.total">মোট বাকি</span><strong id="total-owed" class="owes">৳০</strong></li>
+          <li class="tile"><span class="label" data-i18n="khata.count">বাকি আছে এমন কাস্টমার</span><strong id="total-count">০ জন</strong></li>
+        </ul>
+        <div id="khata-grid" class="grid">
+          <div class="list-pane">
+            <label for="customer-search" class="sr-only" data-i18n="khata.searchLabel">কাস্টমার খুঁজুন</label>
+            <input id="customer-search" type="search" placeholder="নাম খুঁজুন" data-i18n-placeholder="khata.search">
+            <ul id="customer-list" class="customers skeleton-rows"></ul>
+            <p id="customer-none" class="empty" hidden data-i18n="khata.none">কেউ পাওয়া যায়নি</p>
+          </div>
+          <article id="detail" class="detail" tabindex="-1" hidden aria-labelledby="ledger-name">
+            <button id="detail-back" type="button" class="back" data-i18n="khata.back">← ফিরে যান</button>
+            <h2 id="ledger-name"></h2>
+            <p><span id="ledger-balance"></span> <small id="ledger-limit"></small></p>
+            <ol id="ledger" class="timeline" aria-label="এন্ট্রির তালিকা, নতুন আগে" data-i18n-aria-label="khata.ledger"></ol>
+            <p id="ledger-empty" class="empty" hidden data-i18n="khata.empty">এখনো কোনো এন্ট্রি নেই</p>
+          </article>
+          <p id="detail-hint" class="empty hint-pane" data-i18n="khata.pick">বাঁ দিক থেকে একজন কাস্টমার বেছে নিন; তাঁর খাতা এখানে দেখা যাবে</p>
+        </div>
+      </section>
+
+      <section id="screen-obs" class="screen" aria-labelledby="obs-title" hidden>
+        <header class="obs-head">
+          <h1 id="obs-title" data-i18n="obs.title">নজরদারি</h1>
+          <ul id="health-tiles" class="tiles compact"></ul>
+        </header>
+        <p id="traces-error" class="callout" hidden data-i18n="obs.err">টার্নের তথ্য পাওয়া যায়নি</p>
+        <div class="strip">
+          <ul id="stat-tiles" class="tiles"></ul>
+          <section class="card guards" aria-labelledby="guards-title">
+            <h2 id="guards-title" data-i18n="obs.guards">গার্ড কতবার কাজ করেছে</h2>
+            <ul id="guards-list" class="bars"></ul>
+            <p id="guards-empty" class="empty" hidden data-i18n="obs.noguards">এখনো কোনো গার্ড কাজ করেনি</p>
+          </section>
+        </div>
+        <div class="panes">
+          <section class="pane list-col" aria-labelledby="turns-title">
+            <h2 id="turns-title" data-i18n="obs.turns">সাম্প্রতিক টার্ন</h2>
+            <div class="search"><label for="f-search" class="sr-only" data-i18n="obs.searchLabel">বার্তা খুঁজুন</label><input id="f-search" type="search" placeholder="বার্তা খুঁজুন" data-i18n-placeholder="obs.search"></div>
+            <div class="filters">
+              <label><span class="sr-only" data-i18n="filter.route">রুট</span><select id="f-route" data-key="route"><option value="" data-i18n="filter.all">সব</option></select></label>
+              <label><span class="sr-only" data-i18n="filter.tier">স্তর</span><select id="f-tier" data-key="tier"><option value="" data-i18n="filter.all">সব</option></select></label>
+              <label><span class="sr-only" data-i18n="filter.outcome">ফলাফল</span><select id="f-outcome" data-key="outcome"><option value="" data-i18n="filter.all">সব</option></select></label>
+            </div>
+            <div class="turn-head" aria-hidden="true"><span data-i18n="th.msg">বার্তা</span><span data-i18n="th.time">সময়</span><span data-i18n="th.route">রুট</span><span data-i18n="th.tier">স্তর</span><span data-i18n="th.intent">উদ্দেশ্য</span><span data-i18n="th.ms">মি.সে.</span><span data-i18n="th.outcome">ফলাফল</span></div>
+            <p id="traces-empty" class="empty" hidden data-i18n="obs.empty">এখনো কোনো টার্ন নেই</p>
+            <p id="turns-nomatch" class="empty" hidden data-i18n="obs.nomatch">ফিল্টারে কিছু মেলেনি</p>
+            <ol id="turns" class="turn-list"></ol>
+          </section>
+          <section id="trace" class="pane detail-col" aria-live="polite"></section>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "c01",
+    "name_bn": "করিম",
+    "name_latin": "Karim",
+    "nickname_bn": null,
+    "nickname_latin": null,
+    "phone": "01712048417",
+    "category": "regular",
+    "opening_balance": 800
+  },
+  {
+    "id": "c02",
+    "name_bn": "রহিম",
+    "name_latin": "Rahim",
+    "nickname_bn": "বড় রহিম",
+    "nickname_latin": "Boro Rahim",
+    "phone": "01712085238",
+    "category": "regular",
+    "opening_balance": 1500
+  },
+  {
+    "id": "c03",
+    "name_bn": "রহিম",
+    "name_latin": "Rahim",
+    "nickname_bn": "ছোট রহিম",
+    "nickname_latin": "Choto Rahim",
+    "phone": "01712122562",
+    "category": "new",
+    "opening_balance": 300
+  },
+  {
+    "id": "c04",
+    "name_bn": "ফাতেমা",
+    "name_latin": "Fatema",
+    "nickname_bn": null,
+    "nickname_latin": null,
+    "phone": "01712159891",
+    "category": "regular",
+    "opening_balance": 1100
+  },
+  {
+    "id": "c05",
+    "name_bn": "সুমন",
+    "name_latin": "Sumon",
+    "nickname_bn": null,
+    "nickname_latin": null,
+    "phone": "01712196104",
+    "category": "new",
+    "opening_balance": 600
+  },
+  {
+    "id": "c06",
+    "name_bn": "নাসির",
+    "name_latin": "Nasir",
+    "nickname_bn": null,
+    "nickname_latin": null,
+    "phone": "01712233673",
+    "category": "regular",
+    "opening_balance": 2000
+  },
+  {
+    "id": "c07",
+    "name_bn": "জবেদা",
+    "name_latin": "Jobeda",
+    "nickname_bn": "জবা",
+    "nickname_latin": "Joba",
+    "phone": "01712270329",
+    "category": "regular",
+    "opening_balance": 0
+  },
+  {
+    "id": "c08",
+    "name_bn": "হাসান",
+    "name_latin": "Hasan",
+    "nickname_bn": null,
+    "nickname_latin": null,
+    "phone": "01712307745",
+    "category": "regular",
+    "opening_balance": 4200
+  },
+  {
+    "id": "c09",
+    "name_bn": "মিনা",
+    "name_latin": "Mina",
+    "nickname_bn": "মিনু",
+    "nickname_latin": "Minu",
+    "phone": "01712344186",
+    "category": "regular",
+    "opening_balance": -200
+  },
+  {
+    "id": "c10",
+    "name_bn": "আনোয়ার",
+    "name_latin": "Anowar",
+    "nickname_bn": null,
+    "nickname_latin": null,
+    "phone": "01712381950",
+    "category": "new",
+    "opening_balance": 950
+  },
+  {
+    "id": "c11",
+    "name_bn": "শফিক",
+    "name_latin": "Shofiq",
+    "nickname_bn": "শফি",
+    "nickname_latin": "Shofi",
+    "phone": "01712418512",
+    "category": "regular",
+    "opening_balance": 3000
+  },
+  {
+    "id": "c12",
+    "name_bn": "বাবুল",
+    "name_latin": "Babul",
+    "nickname_bn": null,
+    "nickname_latin": null,
+    "phone": "01712455807",
+    "category": "blocked",
+    "opening_balance": 700
+  }
+]

@@ -1,0 +1,15 @@
+/* Design tokens: the only place colours, radii, type and motion are defined. */
+:root {
+  color-scheme: light;
+  --font: "Hind Siliguri", "Noto Sans Bengali", "Kalpurush", "Nirmala UI", system-ui, sans-serif;
+  --fs-sm: .875rem; --fs-md: 1rem; --fs-lg: 1.125rem; --fs-xl: 1.375rem;
+  --bg: #f3f5f7; --panel: #fff; --sunk: #eef0f2; --ink: #17191c; --muted: #565e66; --line: #c9d0d8; --line-strong: #aab3bd;
+  --accent: #1f6a5e; --accent-strong: #17524a; --accent-ink: #fff; --accent-soft: #e4f0ed;
+  --owe: #b42318; --owe-soft: #fceceb; --ok: #1a6b3c; --ok-soft: #e4f3ea;
+  --warn: #7a5200; --warn-soft: #fbf3e0; --warn-line: #e3cf9c;
+  --tier-model: #6c7884;
+  --focus: #17524a;
+  --r: 10px; --r-pill: 999px;
+  --shadow: 0 1px 2px rgb(40 60 80 / .06), 0 6px 16px rgb(40 60 80 / .06);
+  --dur: 180ms; --ease: cubic-bezier(.2, .7, .2, 1);
+}
